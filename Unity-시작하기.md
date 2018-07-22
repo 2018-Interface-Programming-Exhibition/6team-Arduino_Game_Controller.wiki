@@ -17,7 +17,7 @@
 >
 * 인스펙터 뷰(Inspector View)
     * 게임의 구성요소들에 대한 자세한 정보 표시
-    * EX) 트랜스 폼(Transform)
+    * EX) 트랜스폼(Transform)
         * 포지션(Position)은 현재 좌표
             * y축이 높이를 나타낸다.(기존의 x,y,z(높이)가 아님.
         * 로테이션(Rotation)은 기울기
