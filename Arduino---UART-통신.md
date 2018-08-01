@@ -29,7 +29,7 @@
     * even : 짝수 패리티 비트
 
 #### 송신 예제
-```arduino
+```c
 char message = 'A';
 
 void setup(){
@@ -49,7 +49,7 @@ void loop(){
 ```
 
 #### 수신 예제
-```arduino
+```c
 void setup(){
   Serial.begin(9600);
 }
