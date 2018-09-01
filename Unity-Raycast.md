@@ -38,7 +38,7 @@ public class RayEmitter : MonoBehaviour {
     Ray ray;
     RaycastHit hit; //충돌체
     Vector3 inDirection;
-    int nReflections = 100;//단계별로 변경 수가 작을수록 어렵다
+    int nReflections = 2;
     int nPoints;
 
 	void Start () {
@@ -49,14 +49,14 @@ public class RayEmitter : MonoBehaviour {
 	
 
 	void Update () {
-        //nReflections = Mathf.Clamp(nReflections, 1, nReflections);
+        nReflections =100;
         ray = new Ray(goTransform.position, goTransform.forward);
         Debug.DrawRay(goTransform.position, goTransform.forward * 100, Color.yellow);//예비선
         nPoints = 2;
-        //lineRenderer.SetVertexCount(nPoints);
+        lineRenderer.positionCount = nPoints;
         lineRenderer.SetPosition(0, goTransform.position);
 
-        for (int i = 0; i <= nReflections; i++)
+        for (int i = 0; i <= nReflections; i++) //이를 반복문을 통해 반사될 수 있는 횟수를 결정
         {
             if (i == 0)
             {
@@ -64,7 +64,7 @@ public class RayEmitter : MonoBehaviour {
                 {
                     inDirection = Vector3.Reflect(ray.direction, hit.normal);
                     ray = new Ray(hit.point, inDirection);
-                    Debug.DrawRay(hit.point, inDirection * 100, Color.yellow);//예비선
+                    Debug.DrawRay(hit.point, inDirection * 100, Color.yellow);//예비선이므로 플레이어의 화면에서는 보이지 않음
                     Debug.Log("Object name: " + hit.transform.name);
                     if (hit.transform.name == "Lock")
                     {
@@ -72,14 +72,14 @@ public class RayEmitter : MonoBehaviour {
                     }
                     if (nReflections == 1)
                     {
-                        lineRenderer.SetVertexCount(++nPoints);//선 굵기 관련
+                        lineRenderer.positionCount = ++nPoints;//positionCount는 선의 갯수(굽은 갯수)
                     }
                     lineRenderer.SetPosition(i + 1, hit.point);
-                }
-               else
-                {
-                    lineRenderer.SetPosition(i + 1, transform.forward * 5000);
-                }
+                 }
+                 else
+                 {
+                      lineRenderer.SetPosition(i + 1, transform.forward * 5000);
+                 }
             }
 
             else
@@ -94,13 +94,13 @@ public class RayEmitter : MonoBehaviour {
                     {
                         Debug.Log("Start animation");
                     }
-                    lineRenderer.SetVertexCount(++nPoints);
+                    lineRenderer.positionCount = ++nPoints;
                     lineRenderer.SetPosition(i + 1, hit.point);
                 }
-               /* else
+                else
                 {
                     lineRenderer.SetPosition(i + 1, transform.forward * 5000);
-                }*/
+                }
             }
         }
 	}
