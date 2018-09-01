@@ -167,3 +167,96 @@ GuiText.a="아이템 이름"
 이들이 생성되면 게임의 맵 보다 엄청나게 큰 화면으로 나오니 주의하자.
 
 이들의 사이즈를 조절하기 위해서는 2D로 봐야하는데, 숫자 2를 누르면 된다.
+
+인벤토리에 들어가는 이미지는 현재 "절대강좌! 유니티-이재현 저/ 위키북스,2018년" 을 사용하고 있으며, 
+추후 변경할 수 도 있다.
+
+먼저 인벤토리 내 아이탬 이동을 위해 짠 두 개의 코드 Drag 와 Drop 을 소개하겠다.
+
+Drag.cs
+```Unity
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+public class Drag : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDragHandler
+{
+    private Transform itemTr;
+    private Transform inventory;
+    private Transform Holdingitem;
+    private CanvasGroup canvasGroup;
+    private Transform Slot;
+
+    public static GameObject draggingItem = null;
+
+    void Start()
+    {
+        itemTr = GetComponent<Transform>();
+        inventory = GameObject.Find("Inventory").GetComponent<Transform>();
+        
+        Slot = GameObject.Find("slot").GetComponent<Transform>();
+
+        Holdingitem = transform.parent;
+        
+        canvasGroup = GetComponent<CanvasGroup>();
+    }
+
+
+    public void OnDrag(PointerEventData eventData)
+    {
+        //마우스가 아이템을 끌어들이게 변경.
+        itemTr.position = Input.mousePosition;
+    }
+
+
+    public void OnBeginDrag(PointerEventData eventData)
+    {
+        //인벤토리로 부모 갈아타기
+        this.transform.SetParent(inventory);
+        //아이탬정보 저장
+        draggingItem = this.gameObject;
+        //다른 이벤트 차단
+        canvasGroup.blocksRaycasts = false;
+        
+       
+    }
+
+
+    public void OnEndDrag(PointerEventData eventData)
+    {
+        //저장했던 정보 삭제
+        draggingItem = null;
+        //다른 이벤트 활성화
+        canvasGroup.blocksRaycasts = true;
+
+        //슬롯에 놓은게 아니면 원래 제자리로 돌려보냄.
+        if ((itemTr.parent == inventory))
+        {
+            itemTr.SetParent(Holdingitem.transform);
+        }
+    }
+}
+```
+
+Drop.cs
+```Unity
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+public class Drop : MonoBehaviour , IDropHandler
+{
+
+    public void OnDrop(PointerEventData eventData)
+    {
+        if (transform.childCount == 0)
+        {
+            Drag.draggingItem.transform.SetParent(this.transform);
+        }
+    }
+}
+```
+
+
