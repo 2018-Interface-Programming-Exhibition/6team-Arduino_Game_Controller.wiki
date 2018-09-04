@@ -259,4 +259,32 @@ public class Drop : MonoBehaviour , IDropHandler
 }
 ```
 
+또한, 게임의 시스템들을 전체적으로 관할하는 게임메니저 오브젝트를 만들고,
+그 안에 GMscript 를 만들어서 관리를 한다.
+
+GMscript.cs
+```Unity
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class GMscript : MonoBehaviour {
+    public Texture ItemNear;//아이템 근처에 가면 나타나는 메세지 
+    public CanvasGroup invenCG;//인벤 켄버스그룹 구성성분 저장변수
+	void Start () {
+        InvenOpen(false);   
+	}
+	
+	// Update is called once per frame
+	void Update () {
+		
+	}
+    public void InvenOpen(bool open)//인벤 활성/비활성화 함수
+    {
+        invenCG.alpha = (open) ? 1.0f : 0.0f;
+        invenCG.interactable = open;
+        invenCG.blocksRaycasts = open;
+    }
+}
+```
 
